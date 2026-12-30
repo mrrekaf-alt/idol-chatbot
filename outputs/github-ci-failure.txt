@@ -1,0 +1,5 @@
+2026-12-30T08:33:43.7817656Z ##[group]Run uv run --locked pytest -v
+2026-12-30T08:33:55.1506512Z E       assert 400 == 404
+2026-12-30T08:33:55.1508061Z FAILED tests/test_chat_api.py::test_unknown_idol_rejection_never_calls_model[/idols/4/messages] - assert 400 == 404
+2026-12-30T08:33:55.1508953Z ========================= 1 failed, 18 passed in 8.42s =========================
+2026-12-30T08:33:55.4728581Z ##[error]Process completed with exit code 1.

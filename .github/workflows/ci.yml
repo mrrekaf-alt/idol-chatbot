@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Python quality and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version-file: ".python-version"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: latest-known
+
+      - name: Install locked dependencies
+        run: uv sync --locked --dev
+
+      - name: Check lint
+        run: uv run --locked ruff check
+
+      - name: Check formatting
+        run: uv run --locked ruff format --check
+
+      - name: Check types
+        run: uv run --locked mypy app
+
+      - name: Run tests
+        run: uv run --locked pytest -v

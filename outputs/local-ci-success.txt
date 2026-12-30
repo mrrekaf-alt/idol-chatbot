@@ -1,0 +1,29 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\mrrek\sesac\idol-chatbot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\mrrek\sesac\idol-chatbot
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 19 items
+
+tests/test_chat_api.py::test_authentication_rejections_never_call_model[/idols/4/messages] PASSED [  5%]
+tests/test_chat_api.py::test_authentication_rejections_never_call_model[/idols/4/messages/stream] PASSED [ 10%]
+tests/test_chat_api.py::test_unknown_idol_rejection_never_calls_model[/idols/4/messages] PASSED [ 15%]
+tests/test_chat_api.py::test_unknown_idol_rejection_never_calls_model[/idols/4/messages/stream] PASSED [ 21%]
+tests/test_chat_api.py::test_invalid_message_rejections_never_call_model[/idols/4/messages] PASSED [ 26%]
+tests/test_chat_api.py::test_invalid_message_rejections_never_call_model[/idols/4/messages/stream] PASSED [ 31%]
+tests/test_chat_api.py::test_greeting_is_saved_and_history_is_private[/idols/4/messages] PASSED [ 36%]
+tests/test_chat_api.py::test_greeting_is_saved_and_history_is_private[/idols/4/messages/stream] PASSED [ 42%]
+tests/test_chat_api.py::test_photo_response_saves_file_and_is_private[/idols/4/messages] PASSED [ 47%]
+tests/test_chat_api.py::test_photo_response_saves_file_and_is_private[/idols/4/messages/stream] PASSED [ 52%]
+tests/test_chat_api.py::test_stream_failure_emits_error_and_rolls_back_messages[model] PASSED [ 57%]
+tests/test_chat_api.py::test_stream_failure_emits_error_and_rolls_back_messages[tool] PASSED [ 63%]
+tests/test_chat_api.py::test_stream_failure_emits_error_and_rolls_back_messages[second_save] PASSED [ 68%]
+tests/test_chat_api.py::test_photo_failure_is_truthful_and_releases_reservation[generator_false-/idols/4/messages] PASSED [ 73%]
+tests/test_chat_api.py::test_photo_failure_is_truthful_and_releases_reservation[generator_false-/idols/4/messages/stream] PASSED [ 78%]
+tests/test_chat_api.py::test_photo_failure_is_truthful_and_releases_reservation[tool_skipped-/idols/4/messages] PASSED [ 84%]
+tests/test_chat_api.py::test_photo_failure_is_truthful_and_releases_reservation[tool_skipped-/idols/4/messages/stream] PASSED [ 89%]
+tests/test_chat_api.py::test_autograph_reuses_fixed_asset_without_model_or_photo_quota[/idols/4/messages] PASSED [ 94%]
+tests/test_chat_api.py::test_autograph_reuses_fixed_asset_without_model_or_photo_quota[/idols/4/messages/stream] PASSED [100%]
+
+============================= 19 passed in 14.87s =============================

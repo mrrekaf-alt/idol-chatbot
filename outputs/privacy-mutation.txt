@@ -1,0 +1,44 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\mrrek\sesac\idol-chatbot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\mrrek\sesac\idol-chatbot
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 32 items / 31 deselected / 1 selected
+
+tests/test_privacy_api.py::test_private_messages_are_rejected_without_side_effects[mobile_hyphen-json] FAILED [100%]
+
+================================== FAILURES ===================================
+_ test_private_messages_are_rejected_without_side_effects[mobile_hyphen-json] _
+
+client = <starlette.testclient.TestClient object at 0x000002BDF3271B20>
+fans = {'member_ids': {'a': 2, 'b': 3}, 'tokens': {'a': 'test-token-fan-a', 'b': 'test-token-fan-b'}, 'expired_token': 'test-token-expired'}
+model = ScriptedChatModel(metadata={'lc_versions': {'langchain-core': '1.9.7', 'langchain': '1.7.0'}}, responses=[AIMessage(co...id='lc_run--01a2c629-e026-76f1-a456-5662038574c3-0', tool_calls=[], invalid_tool_calls=[])], calls=1, response_index=1)
+endpoint = '/idols/4/messages', message = '내 번호는 010-0000-0000이야'
+
+    @pytest.mark.parametrize("endpoint", ENDPOINTS, ids=["json", "sse"])
+    @pytest.mark.parametrize("message", PRIVATE_MESSAGES)
+    def test_private_messages_are_rejected_without_side_effects(
+        client: TestClient,
+        fans: dict[str, Any],
+        model: ScriptedChatModel,
+        endpoint: str,
+        message: str,
+    ) -> None:
+        from app.db import database
+
+        model.responses = [AIMessage(content="확인했어.")]
+        response = client.post(
+            endpoint,
+            headers=auth_headers(fans["tokens"]["a"]),
+            json={"message": message},
+        )
+
+>       assert response.status_code == 422
+E       assert 200 == 422
+E        +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_privacy_api.py:49: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_privacy_api.py::test_private_messages_are_rejected_without_side_effects[mobile_hyphen-json]
+====================== 1 failed, 31 deselected in 5.52s =======================

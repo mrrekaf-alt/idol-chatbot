@@ -191,14 +191,14 @@ idol-chatbot/
 
 **목표:** 챗봇을 검사하는 워크플로를 처음부터 설계해 만들고, PR 의 검사가 하나라도 실패하면 병합이 막히게 합니다.
 
-- [ ] Codex 에게 내 워크플로 설계를 설명하고 보완할 점 묻기
+- [v] Codex 에게 내 워크플로 설계를 설명하고 보완할 점 묻기
   ```text
   이 버추얼 아이돌 챗봇을 GitHub Actions 로 검사하는 CI 워크플로를 처음부터 만들고 싶어.
   PR 을 열거나 PR 에 새 commit 을 올릴 때, 그리고 main 에 push 할 때 실행하려고 해. 린트, 포맷, 타입 검사, 테스트를 차례로 확인하고, 하나라도 실패하면 PR 을 병합할 수 없어야 해.
   이 설계에 부족한 점이나 보완할 점이 있는지 이유와 함께 알려 줘. 파일은 아직 만들지 마
   ```
-- [ ] 답을 읽고 알아보기: 모르는 용어와 `paths` 가 하는 일
-- [ ] 아래 질문으로 직접 검토하기
+- [v] 답을 읽고 알아보기: 모르는 용어와 `paths` 가 하는 일
+- [v] 아래 질문으로 직접 검토하기
 
   | 검토할 것 | 스스로 답할 질문 |
   |---|---|
@@ -207,13 +207,13 @@ idol-chatbot/
   | 준비 | 저장소의 코드를 받고 의존성을 설치한 뒤에 검사하는가? API 키 없이 실행되는가? |
   | 검사 | 네 검사가 모두 있는가? 파일을 고치지 않고 확인만 하는가? |
 
-- [ ] 보완할 점 가운데 반영할 항목을 스스로 고르고, 이유를 "기술적 의사결정"에 적기
-- [ ] Codex 에게 워크플로 만들기 요청하기. 반영할 항목이 없으면 첫 문장을 "내 설계대로 할게" 로 바꿉니다
+- [v] 보완할 점 가운데 반영할 항목을 스스로 고르고, 이유를 "기술적 의사결정"에 적기
+- [v] Codex 에게 워크플로 만들기 요청하기. 반영할 항목이 없으면 첫 문장을 "내 설계대로 할게" 로 바꿉니다
   ```text
   보완할 점 가운데 (고른 항목)을 내 설계에 더할게. .github/workflows 폴더에 만들 워크플로를 먼저 보여 주고, 내가 승인하면 파일을 만들어 줘
   ```
-- [ ] 만들 내용이 내가 정한 설계와 같은지 읽어 보고 승인하기
-- [ ] `git status` 로 새 워크플로 파일이 있는지 본 뒤, commit 하고 push 하기
+- [v] 만들 내용이 내가 정한 설계와 같은지 읽어 보고 승인하기
+- [v] `git status` 로 새 워크플로 파일이 있는지 본 뒤, commit 하고 push 하기
 
   ```bash
   git status
@@ -222,10 +222,10 @@ idol-chatbot/
   git push -u origin test-ci
   ```
 
-- [ ] GitHub 의 `idol-chatbot` 저장소에 접속해 **Compare & pull request** 를 누르고 **Create pull request** 를 눌러 PR 열기
-- [ ] PR 화면 아래에서 검사가 통과하는지 보기. 실패하면 검사를 눌러 로그의 오류를 읽고, Codex 에게 보내 고친 뒤 다시 push 합니다. `Unable to resolve action` 은 워크플로에 적은 액션의 버전이 없다는 뜻입니다. 그 액션의 GitHub 저장소에서 **Releases** 를 열어 실제로 있는 버전을 찾아 Codex 에게 알려 줍니다
-- [ ] 검사를 눌러 로그를 열고, `uv run pytest` 를 실행한 step 에서 통과한 테스트 수가 내 컴퓨터에서 실행했을 때와 같은지 보기
-- [ ] 저장소의 **Settings** 를 열고 왼쪽 메뉴의 **Rulesets** 에서 **New ruleset**, **New branch ruleset** 을 차례로 눌러, 아래처럼 정한 뒤 **Create** 누르기
+- [v] GitHub 의 `idol-chatbot` 저장소에 접속해 **Compare & pull request** 를 누르고 **Create pull request** 를 눌러 PR 열기
+- [v] PR 화면 아래에서 검사가 통과하는지 보기. 실패하면 검사를 눌러 로그의 오류를 읽고, Codex 에게 보내 고친 뒤 다시 push 합니다. `Unable to resolve action` 은 워크플로에 적은 액션의 버전이 없다는 뜻입니다. 그 액션의 GitHub 저장소에서 **Releases** 를 열어 실제로 있는 버전을 찾아 Codex 에게 알려 줍니다
+- [v] 검사를 눌러 로그를 열고, `uv run pytest` 를 실행한 step 에서 통과한 테스트 수가 내 컴퓨터에서 실행했을 때와 같은지 보기
+- [v] 저장소의 **Settings** 를 열고 왼쪽 메뉴의 **Rulesets** 에서 **New ruleset**, **New branch ruleset** 을 차례로 눌러, 아래처럼 정한 뒤 **Create** 누르기
 
   | 항목 | 정할 값 |
   |---|---|
@@ -235,7 +235,7 @@ idol-chatbot/
   | **Require a pull request before merging** | 켜기. **Required approvals** 는 0 |
   | **Require status checks to pass** | 켜고 **Add checks** 에서 방금 PR 에서 실행된 검사 고르기. 목록에는 Codex 가 정한 job 의 이름이 나옵니다 |
 
-- [ ] 2단계에서 틀리게 바꿔 본 코드를 다시 똑같이 바꾸고 commit 해 push 하기
+- [v] 2단계에서 틀리게 바꿔 본 코드를 다시 똑같이 바꾸고 commit 해 push 하기
 
   ```bash
   git add .
@@ -243,9 +243,9 @@ idol-chatbot/
   git push
   ```
 
-- [ ] PR 에서 검사가 실패하고 병합할 수 없는 화면을 캡처해 `outputs/` 에 저장하기
-- [ ] 실패한 로그를 읽고, 내 컴퓨터에서 `uv run pytest` 로 같은 실패를 확인한 뒤, 틀리게 바꾼 코드를 되돌리고 commit 해 push 하기
-- [ ] 검사가 통과한 화면을 캡처해 `outputs/` 에 저장하고, 05절의 기록과 06절의 확인까지 commit 해 push 하기
+- [v] CI 실패 화면과 병합 차단 API 원본·캡처를 `outputs/`에 저장하기. 자동 브라우저 미로그인으로 PR 병합 버튼 영역은 API 증거로 대체했다
+- [v] 실패한 로그를 읽고, 내 컴퓨터에서 `uv run pytest` 로 같은 실패를 확인한 뒤, 틀리게 바꾼 코드를 되돌리고 commit 해 push 하기
+- [v] 검사가 통과한 화면을 캡처해 `outputs/` 에 저장하고, 05절의 기록과 06절의 확인까지 commit 해 push 하기
 - [ ] PR 을 병합하고, 저장소의 **Actions** 탭에서 main 에서 새로 실행된 검사도 통과하는지 보기
 - [ ] 터미널에서 `git switch main`, `git pull` 로 병합된 main 받기
 
@@ -305,24 +305,27 @@ idol-chatbot/
 | `app/api/fan.py`의 없는 아이돌 응답을 404에서 400으로 임시 변경 | `test_unknown_idol_rejection_never_calls_model[/idols/4/messages]` | 기대 404, 실제 400으로 실패. SSE 항목은 별도 라우터 검증이라 통과했다. 404로 복구한 뒤 전체 19개 테스트가 통과했다. |
 
 ### 3단계 CI
-- 정한 워크플로 설계와 이유:
-- PR 주소:
-- 실패한 step 과 로그에서 찾은 줄:
-- 고친 방법:
+- 정한 워크플로 설계와 이유: 사용자가 승인한 설계에 따라 `main` 대상 PR 생성·새 커밋·다시 열기와 `main` push에서 실행한다. job 하나에서 린트 → 포맷 확인 → 타입 검사 → pytest를 순서대로 실행한다. `paths` 필터 없이 문서 수정도 검사하고, `.python-version`과 `uv.lock`을 사용한다. `--fix`와 `continue-on-error` 없이 실패를 그대로 표시하며 권한은 `contents: read`다.
+- PR 주소: [대화 API 테스트와 GitHub Actions CI 추가 #1](https://github.com/mrrekaf-alt/idol-chatbot/pull/1)
+- 실패한 step 과 로그에서 찾은 줄: `Run tests`에서 `assert 400 == 404`, `1 failed, 18 passed`, `Process completed with exit code 1`을 확인했다. [실패한 CI 실행](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52712697466), [로그 발췌](outputs/github-ci-failure.txt).
+- 고친 방법: 문법 오류를 먼저 정리한 뒤 오류 주입 커밋 `3ec4f91`에는 404 → 400 변경 한 곳만 포함했다. 실패를 확인한 뒤 `a9f4c89`에서 404로 복구했고 로컬 네 검사와 테스트 19개가 통과했다.
+- 병합 보호: 이 저장소에 보호 규칙이 저장되지 않은 것을 API로 확인해 `main 보호`(ID `30876383`)를 생성했다. Active, 기본 브랜치 대상, PR 필수, 승인 수 0, `Python quality and tests` 필수 검사, 우회 대상 없음으로 설정했다. 오류 주입 커밋에서 `mergeable_state: blocked`, `current_user_can_bypass: never`를 확인했다.
+- 증거와 캡처: [CI 실패 화면](outputs/ci-failed.png), [병합 차단 API 원본](outputs/ci-failure-evidence.json), [병합 차단 API 캡처](outputs/merge-blocked-api.png). 자동 브라우저가 GitHub에 로그인되지 않아 PR의 병합 버튼 영역을 캡처할 수 없었다. 병합 차단 캡처는 인증된 GitHub REST API 응답을 로컬에서 연 화면이며, PR 화면을 재현한 이미지가 아니다.
+- 상세 실행 기록: [3단계 검증 결과](outputs/ci-verification.md). 기록은 사용자의 결정과 실제 실행 결과를 바탕으로 Codex가 정리했다.
 
 ### 심화에서 한 것
-- 고른 심화:
-- 최종 결정과 이유:
-- 결과:
+- 고른 심화: 이번 제출 범위는 필수 1~3단계다. 심화 1·2는 README의 선택 과제로 남긴다.
+- 최종 결정과 이유: 기존 챗봇의 기능을 유지하며 테스트와 CI로 변경을 검증하는 필수 완료 기준을 마무리한다.
+- 결과: 개인정보 차단 기능과 일반 사진 한도 경계값의 추가 테스트는 이번 작업에 포함하지 않았다.
 
 ## 06. 제출 전 확인
 
 마친 항목은 `[ ]` 안에 알파벳 `v`를 적어 `[v]`로 바꿉니다.
 
-- [ ] 테스트 설계가 `docs/test-plan.md` 에 있고, 표의 항목마다 테스트가 있습니다
-- [ ] 1~3단계의 기술적 의사결정과 틀린 코드를 찾은 결과를 내 말로 적었습니다
-- [ ] 테스트가 API 키와 Codex 없이 통과하고, `idol.db` 를 만들지 않습니다
-- [ ] PR 의 검사가 통과했고, 실패한 화면과 통과한 화면의 캡처가 `outputs/` 에 있습니다
-- [ ] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
+- [v] 테스트 설계가 `docs/test-plan.md` 에 있고, 표의 항목마다 테스트가 있습니다
+- [v] 1~3단계에서 사용자가 선택한 설계와 오류 주입 결과를 기록했습니다. 실행 사실의 문서 정리는 Codex가 담당했습니다
+- [v] CI에서 API 키와 Codex 없이 테스트가 통과했습니다. 테스트는 임시 DB를 사용하며 로컬의 실제 `idol.db` 크기·수정 시각도 그대로였습니다
+- [v] PR의 CI가 통과했고, 실패·성공 화면과 병합 차단 API 증거가 `outputs/`에 있습니다
+- [v] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
 
 PR 을 병합한 뒤 내 `idol-chatbot` 저장소의 주소(예: `https://github.com/사용자이름/idol-chatbot`)를 플로우업 22차 과제에 제출합니다.

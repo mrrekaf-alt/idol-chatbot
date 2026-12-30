@@ -2,6 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.core.privacy import contains_personal_information
+
 
 class IdolSummary(BaseModel):
     idol_number: int
@@ -89,6 +91,13 @@ class MessageRequest(BaseModel):
     def message_must_not_be_blank(cls, value: str) -> str:
         if not value.strip():
             raise ValueError("말은 비어 있거나 공백만 있을 수 없습니다.")
+        return value
+
+    @field_validator("message")
+    @classmethod
+    def message_must_not_contain_personal_information(cls, value: str) -> str:
+        if contains_personal_information(value):
+            raise ValueError("전화번호, 이메일, 주민등록번호가 포함된 메시지는 보낼 수 없습니다.")
         return value
 
 

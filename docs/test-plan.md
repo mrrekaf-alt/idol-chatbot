@@ -37,3 +37,7 @@ F04·F05의 격리는 대화 목록 조회를 대상으로 한다. 일반 사진
 - [pytest 임시 경로·매개변수·monkeypatch](https://docs.pytest.org/en/stable/builtin.html)
 
 공식 문서는 Context7로 확인했으며, 구현 시에는 저장소의 `uv.lock`에 고정된 버전을 기준으로 한다.
+
+## 심화 테스트
+
+개인정보 거절·정상 숫자 입력과 사진 한도 경계값은 [심화 1·2 설계](advanced-test-plan.md)의 P01·P02, Q01~Q04를 따른다. 기존 필수·추가 테스트는 유지한다.

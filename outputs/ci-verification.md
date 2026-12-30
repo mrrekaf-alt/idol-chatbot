@@ -46,4 +46,9 @@ PR [#1](https://github.com/mrrekaf-alt/idol-chatbot/pull/1)에 테스트와 워�
 
 ## 최종 확인
 
-기록 커밋의 CI를 확인한 뒤 PR을 병합하고 main의 push CI와 로컬 main 동기화를 확인한다. 병합 후 확인 결과는 이어서 기록한다.
+- 기록 커밋 `02d8381`의 [PR CI](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52714267495)도 성공했다. Python 코드 변경 없이 문서와 화면 자료만 추가한 커밋에서도 CI가 실행됐다.
+- PR #1을 `ca61659c47c4e5c6db6ba034d53ef9c58b0d1704`로 병합했다.
+- 병합으로 발생한 [main push CI](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52714442075)가 성공했고 테스트는 19 passed다. [실행 로그 발췌](github-main-ci-success.txt)를 보관했다.
+- `git switch main`, `git pull --ff-only origin main`으로 로컬도 병합 커밋까지 동기화했다.
+- 최종 `app/` 코드는 최초 정상 커밋 `f7bffc3`와 동일하다. 임시 오류 주입을 남기지 않았다.
+- 병합 후의 이 사실 기록과 README 체크 완료는 별도 문서 PR로 반영한다.

@@ -1,0 +1,184 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\mrrek\sesac\idol-chatbot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\mrrek\sesac\idol-chatbot
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 8 items / 6 deselected / 2 selected
+
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[fourth_photo-json] FAILED [ 50%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[fourth_photo-sse] FAILED [100%]
+
+================================== FAILURES ===================================
+_______________ test_photo_quota_boundaries[fourth_photo-json] ________________
+
+client = <starlette.testclient.TestClient object at 0x0000020DBD489AF0>
+fans = {'member_ids': {'a': 2, 'b': 3}, 'tokens': {'a': 'test-token-fan-a', 'b': 'test-token-fan-b'}, 'expired_token': 'test-token-expired'}
+model = ScriptedChatModel(metadata={'lc_versions': {'langchain-core': '1.9.7', 'langchain': '1.7.0'}}, responses=[AIMessage(co...id='lc_run--01a2c630-9bc5-7530-bc11-30c19eaca826-0', tool_calls=[], invalid_tool_calls=[])], calls=2, response_index=2)
+isolated_app = <fastapi.applications.FastAPI object at 0x0000020DBC74CEC0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020DB3EE35F0>
+endpoint = '/idols/4/messages', seed_count = 3, seed_day = '2026-01-01'
+actor = 'a', allowed = False, expected_usage = {('a', '2026-01-01'): 3}
+
+    @pytest.mark.parametrize("endpoint", ["/idols/4/messages", "/idols/4/messages/stream"], ids=["json", "sse"])
+    @pytest.mark.parametrize("seed_count,seed_day,actor,allowed,expected_usage", CASES)
+    def test_photo_quota_boundaries(
+        client: TestClient,
+        fans: dict[str, Any],
+        model: ScriptedChatModel,
+        isolated_app: Any,
+        monkeypatch: pytest.MonkeyPatch,
+        endpoint: str,
+        seed_count: int,
+        seed_day: str,
+        actor: str,
+        allowed: bool,
+        expected_usage: dict[tuple[str, str], int],
+    ) -> None:
+        from app.agents import tools
+        from app.db import database
+
+        connection = database.connect_database()
+        try:
+            with connection:
+                connection.executemany(
+                    """
+                    INSERT INTO photo_requests (member_id, idol_number, korea_day, filename, status)
+                    VALUES (?, ?, ?, ?, 'ready')
+                    """,
+                    [
+                        (fans["member_ids"]["a"], idol_number, seed_day, f"previous-{index}.png")
+                        for index, idol_number in enumerate((2, 3, 4)[:seed_count])
+                    ],
+                )
+        finally:
+            connection.close()
+
+        generated: list[str] = []
+        photos_dir = isolated_app.state.test_photos_dir
+
+        def fake_generation(profile: dict[str, Any], scene: str, filename: str) -> bool:
+            generated.append(filename)
+            (photos_dir / filename).write_bytes(PNG_BYTES)
+            return True
+
+        monkeypatch.setattr(tools, "generate_scene_photo", fake_generation)
+        model.responses = [
+            tool_call("send_photo", {"scene": "작업실"}),
+            AIMessage(content="사진 보냈어."),
+        ]
+        response = client.post(
+            endpoint,
+            headers=auth_headers(fans["tokens"][actor]),
+            json={"message": "작업실 사진 보내 줘"},
+        )
+
+        assert response.status_code == 200
+        if endpoint.endswith("/stream"):
+            events = parse_sse(response)
+            assert events[0][0] == "status"
+            assert events[0][1]["tool"] == "send_photo"
+            assert events[-1][0] == "done"
+            assert sum(name == "done" for name, _ in events) == 1
+            assert not any(name == "error" for name, _ in events)
+            photo_url = events[-1][1]["photo_url"]
+            reply = "".join(data["text"] for name, data in events if name == "token")
+        else:
+            payload = response.json()
+            photo_url = payload["photo_url"]
+            reply = payload["reply"]
+
+>       assert len(generated) == int(allowed)
+E       AssertionError: assert 1 == 0
+E        +  where 1 = len(['55208ef0a12ce3a9a7681dfc061aa4c4.png'])
+E        +  and   0 = int(False)
+
+tests\test_photo_quota_api.py:87: AssertionError
+________________ test_photo_quota_boundaries[fourth_photo-sse] ________________
+
+client = <starlette.testclient.TestClient object at 0x0000020DBD4F51C0>
+fans = {'member_ids': {'a': 2, 'b': 3}, 'tokens': {'a': 'test-token-fan-a', 'b': 'test-token-fan-b'}, 'expired_token': 'test-token-expired'}
+model = ScriptedChatModel(metadata={'lc_versions': {'langchain-core': '1.9.7', 'langchain': '1.7.0'}}, responses=[AIMessage(co...ta={}, id='lc_d3903f89-1c19-45c9-acc9-74349aeebfc5', tool_calls=[], invalid_tool_calls=[])], calls=2, response_index=2)
+isolated_app = <fastapi.applications.FastAPI object at 0x0000020DBC74CEC0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020DBD48A0C0>
+endpoint = '/idols/4/messages/stream', seed_count = 3, seed_day = '2026-01-01'
+actor = 'a', allowed = False, expected_usage = {('a', '2026-01-01'): 3}
+
+    @pytest.mark.parametrize("endpoint", ["/idols/4/messages", "/idols/4/messages/stream"], ids=["json", "sse"])
+    @pytest.mark.parametrize("seed_count,seed_day,actor,allowed,expected_usage", CASES)
+    def test_photo_quota_boundaries(
+        client: TestClient,
+        fans: dict[str, Any],
+        model: ScriptedChatModel,
+        isolated_app: Any,
+        monkeypatch: pytest.MonkeyPatch,
+        endpoint: str,
+        seed_count: int,
+        seed_day: str,
+        actor: str,
+        allowed: bool,
+        expected_usage: dict[tuple[str, str], int],
+    ) -> None:
+        from app.agents import tools
+        from app.db import database
+
+        connection = database.connect_database()
+        try:
+            with connection:
+                connection.executemany(
+                    """
+                    INSERT INTO photo_requests (member_id, idol_number, korea_day, filename, status)
+                    VALUES (?, ?, ?, ?, 'ready')
+                    """,
+                    [
+                        (fans["member_ids"]["a"], idol_number, seed_day, f"previous-{index}.png")
+                        for index, idol_number in enumerate((2, 3, 4)[:seed_count])
+                    ],
+                )
+        finally:
+            connection.close()
+
+        generated: list[str] = []
+        photos_dir = isolated_app.state.test_photos_dir
+
+        def fake_generation(profile: dict[str, Any], scene: str, filename: str) -> bool:
+            generated.append(filename)
+            (photos_dir / filename).write_bytes(PNG_BYTES)
+            return True
+
+        monkeypatch.setattr(tools, "generate_scene_photo", fake_generation)
+        model.responses = [
+            tool_call("send_photo", {"scene": "작업실"}),
+            AIMessage(content="사진 보냈어."),
+        ]
+        response = client.post(
+            endpoint,
+            headers=auth_headers(fans["tokens"][actor]),
+            json={"message": "작업실 사진 보내 줘"},
+        )
+
+        assert response.status_code == 200
+        if endpoint.endswith("/stream"):
+            events = parse_sse(response)
+            assert events[0][0] == "status"
+            assert events[0][1]["tool"] == "send_photo"
+            assert events[-1][0] == "done"
+            assert sum(name == "done" for name, _ in events) == 1
+            assert not any(name == "error" for name, _ in events)
+            photo_url = events[-1][1]["photo_url"]
+            reply = "".join(data["text"] for name, data in events if name == "token")
+        else:
+            payload = response.json()
+            photo_url = payload["photo_url"]
+            reply = payload["reply"]
+
+>       assert len(generated) == int(allowed)
+E       AssertionError: assert 1 == 0
+E        +  where 1 = len(['30a4f5d9499f120eae9f7a09881a5961.png'])
+E        +  and   0 = int(False)
+
+tests\test_photo_quota_api.py:87: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_photo_quota_api.py::test_photo_quota_boundaries[fourth_photo-json]
+FAILED tests/test_photo_quota_api.py::test_photo_quota_boundaries[fourth_photo-sse]
+======================= 2 failed, 6 deselected in 5.56s =======================

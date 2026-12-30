@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\mrrek\sesac\idol-chatbot\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\mrrek\sesac\idol-chatbot
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.18.3
+collecting ... collected 8 items
+
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[third_photo-json] PASSED [ 12%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[third_photo-sse] PASSED [ 25%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[fourth_photo-json] PASSED [ 37%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[fourth_photo-sse] PASSED [ 50%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[different_fan-json] PASSED [ 62%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[different_fan-sse] PASSED [ 75%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[next_day-json] PASSED [ 87%]
+tests/test_photo_quota_api.py::test_photo_quota_boundaries[next_day-sse] PASSED [100%]
+
+============================= 8 passed in 10.68s ==============================

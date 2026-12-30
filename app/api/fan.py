@@ -44,7 +44,7 @@ def send_message(
 ) -> dict:
     response = answer(agent, connection, member["member_id"], idol_number, request.message)
     if response is None:
-        raise HTTPException(status_code=404, detail="아이돌을 찾을 수 없습니다.")
+        raise HTTPException(status_code=400, detail="아이돌을 찾을 수 없습니다.")
     return response
 
 

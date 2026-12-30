@@ -2,6 +2,8 @@
 
 어제 완성한 버추얼 아이돌 챗봇을 새 GitHub 저장소로 옮겨 테스트를 붙이고, PR 을 올릴 때마다 GitHub Actions 가 검사하게 합니다. 챗봇의 기능은 그대로 두고 테스트와 CI 만 더합니다.
 
+**완료 상태: 필수 1~3단계와 심화 1·2를 완료했습니다. 개인정보 입력 차단을 포함한 전체 테스트 59개가 통과합니다.**
+
 <img src="images/test_doubles.webp" width="720" alt="테스트할 때 바꿔 넣는 것. Solar 는 Mock 모델로, idol.db 는 임시 DB 로, Codex 로 사진 만들기는 가짜 사진 저장으로, 지금 시각은 정해 둔 시각으로 바꾸고 API 와 서비스 코드는 그대로 실행함">
 
 ## 01. 요구사항
@@ -281,7 +283,7 @@ idol-chatbot/
   ```
 - [v] 추천을 알아보고 확인할 것을 정한 뒤, 구현 계획을 받아 승인하고 구현하기
 - [v] 네 번째 사진도 보내도록 한도를 비교하는 조건을 바꾸고(예: `<` 를 `<=` 로), 테스트가 실패하는지 본 뒤 되돌리기
-- [ ] 05절의 "심화에서 한 것"을 적어 commit 하고, PR 을 열어 검사가 통과하면 병합하기
+- [v] 05절의 "심화에서 한 것"을 적어 commit 하고, PR 을 열어 검사가 통과하면 병합하기
 
 ## 05. 기술적 의사결정
 
@@ -323,6 +325,7 @@ idol-chatbot/
 - 코드 변경 범위: 공통 메시지 스키마와 개인정보 형식 검사 함수를 추가했다. 이메일 검사는 단어 경계에서 시작하게 해 긴 일반 텍스트의 각 글자에서 같은 검색을 반복하지 않게 했다. 사진 한도 함수는 오류 주입을 복구해 기존 구현을 유지한다.
 - 심화 상세 기록: [설계](docs/advanced-test-plan.md), [실행 결과](outputs/advanced-verification.md), [전체 테스트 로그](outputs/advanced-tests.txt).
 - 최종 로컬 검사: 린트 통과, 43개 Python 파일 포맷 변경 없음, app 34개 소스 타입 오류 없음, 전체 59 passed. 실제 `idol.db`는 테스트 전후 크기·수정 시각이 동일했다.
+- 심화 병합 확인: [PR #3](https://github.com/mrrekaf-alt/idol-chatbot/pull/3)과 [PR #4](https://github.com/mrrekaf-alt/idol-chatbot/pull/4)를 각 CI 통과 후 main에 병합했다. [심화 2 PR CI](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52717883844)는 59 passed이며 [병합 후 main CI](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52718221259)도 통과했다. API 서버를 새 코드로 재시작하고 `/openapi.json`의 HTTP 200 응답도 확인했다.
 
 ## 06. 제출 전 확인
 
@@ -334,4 +337,4 @@ idol-chatbot/
 - [v] PR의 CI가 통과했고, 실패·성공 화면과 병합 차단 API 증거가 `outputs/`에 있습니다
 - [v] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
 
-제출 주소: [mrrekaf-alt/idol-chatbot](https://github.com/mrrekaf-alt/idol-chatbot). 필수 1~3단계를 마쳤으며 심화 1·2는 위 기록에 이어서 정리합니다.
+제출 주소: [mrrekaf-alt/idol-chatbot](https://github.com/mrrekaf-alt/idol-chatbot). 필수 1~3단계와 심화 1·2를 마쳤으며 이 저장소 주소를 플로우업 22차 과제에 제출합니다.

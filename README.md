@@ -246,8 +246,8 @@ idol-chatbot/
 - [v] CI 실패 화면과 병합 차단 API 원본·캡처를 `outputs/`에 저장하기. 자동 브라우저 미로그인으로 PR 병합 버튼 영역은 API 증거로 대체했다
 - [v] 실패한 로그를 읽고, 내 컴퓨터에서 `uv run pytest` 로 같은 실패를 확인한 뒤, 틀리게 바꾼 코드를 되돌리고 commit 해 push 하기
 - [v] 검사가 통과한 화면을 캡처해 `outputs/` 에 저장하고, 05절의 기록과 06절의 확인까지 commit 해 push 하기
-- [ ] PR 을 병합하고, 저장소의 **Actions** 탭에서 main 에서 새로 실행된 검사도 통과하는지 보기
-- [ ] 터미널에서 `git switch main`, `git pull` 로 병합된 main 받기
+- [v] PR 을 병합하고, 저장소의 **Actions** 탭에서 main 에서 새로 실행된 검사도 통과하는지 보기
+- [v] 터미널에서 `git switch main`, `git pull` 로 병합된 main 받기
 
 ### 심화 1 개인정보가 든 메시지 막기
 
@@ -312,6 +312,7 @@ idol-chatbot/
 - 병합 보호: 이 저장소에 보호 규칙이 저장되지 않은 것을 API로 확인해 `main 보호`(ID `30876383`)를 생성했다. Active, 기본 브랜치 대상, PR 필수, 승인 수 0, `Python quality and tests` 필수 검사, 우회 대상 없음으로 설정했다. 오류 주입 커밋에서 `mergeable_state: blocked`, `current_user_can_bypass: never`를 확인했다.
 - 증거와 캡처: [CI 실패 화면](outputs/ci-failed.png), [병합 차단 API 원본](outputs/ci-failure-evidence.json), [병합 차단 API 캡처](outputs/merge-blocked-api.png). 자동 브라우저가 GitHub에 로그인되지 않아 PR의 병합 버튼 영역을 캡처할 수 없었다. 병합 차단 캡처는 인증된 GitHub REST API 응답을 로컬에서 연 화면이며, PR 화면을 재현한 이미지가 아니다.
 - 상세 실행 기록: [3단계 검증 결과](outputs/ci-verification.md). 기록은 사용자의 결정과 실제 실행 결과를 바탕으로 Codex가 정리했다.
+- 병합 후 확인: PR #1을 `ca61659`로 병합했고 [main의 push CI](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52714442075)에서 네 검사와 테스트 19개가 모두 통과했다. 로컬 main도 `git pull --ff-only origin main`으로 같은 커밋까지 동기화했다.
 
 ### 심화에서 한 것
 - 고른 심화: 이번 제출 범위는 필수 1~3단계다. 심화 1·2는 README의 선택 과제로 남긴다.
@@ -328,4 +329,4 @@ idol-chatbot/
 - [v] PR의 CI가 통과했고, 실패·성공 화면과 병합 차단 API 증거가 `outputs/`에 있습니다
 - [v] `.env`, `idol.db`, `photos/` 를 GitHub 저장소에 올리지 않았습니다
 
-PR 을 병합한 뒤 내 `idol-chatbot` 저장소의 주소(예: `https://github.com/사용자이름/idol-chatbot`)를 플로우업 22차 과제에 제출합니다.
+제출 주소: [mrrekaf-alt/idol-chatbot](https://github.com/mrrekaf-alt/idol-chatbot). 필수 1~3단계를 마쳤으며 이 저장소 주소를 플로우업 22차 과제에 제출합니다.

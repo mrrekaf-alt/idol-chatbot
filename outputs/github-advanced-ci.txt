@@ -1,0 +1,7 @@
+2026-12-30T09:07:38.7085502Z ##[group]Run uv run --locked ruff check
+2026-12-30T09:07:38.7698266Z All checks passed!
+2026-12-30T09:07:38.7733944Z ##[group]Run uv run --locked ruff format --check
+2026-12-30T09:07:38.7990208Z ##[group]Run uv run --locked mypy app
+2026-12-30T09:07:50.9188994Z Success: no issues found in 34 source files
+2026-12-30T09:07:50.9494564Z ##[group]Run uv run --locked pytest -v
+2026-12-30T09:07:59.7906029Z ============================== 59 passed in 5.49s ==============================

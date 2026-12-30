@@ -38,4 +38,10 @@ main에서 `test/photo-quota` 브랜치를 만들어 JSON·SSE API 각각에서 
 - 실제 `idol.db`는 49,152바이트, 수정 시각 2026-12-30 07:26:37 UTC로 유지됐다.
 - 사진 한도 구현 파일 `app/db/photo_store.py`는 기존 main과 동일하다. 영구적인 앱 변경은 개인정보 형식 검사와 공통 스키마의 입력 검증이다.
 
-심화 2 PR과 main CI 결과는 검증 후 이어서 기록한다.
+## PR과 main 검증
+
+- [심화 2 PR #4](https://github.com/mrrekaf-alt/idol-chatbot/pull/4)의 [CI](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52717883844)는 네 검사와 테스트 59개가 모두 통과했다. [로그 발췌](github-advanced-ci.txt).
+- PR #4를 `c10bcf5cc3929fd355207aeca78ded21b1dccbe6`로 main에 병합했다.
+- 병합으로 발생한 [main push CI](https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52718221259)도 성공했다.
+- API 포트에 진행 중인 연결이 없는 것을 확인하고, 이 프로젝트 경로의 기존 uvicorn 프로세스만 새 코드로 재시작했다. `/openapi.json`은 HTTP 200으로 응답했다. 이후에도 실제 DB의 크기·수정 시각은 동일했다.
+- 완료 기록과 마지막 README 체크를 별도 문서 PR로 반영한다. 로컬 작업은 최종 main으로 동기화한다.

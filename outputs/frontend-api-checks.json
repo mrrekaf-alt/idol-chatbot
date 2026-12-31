@@ -1,0 +1,62 @@
+[
+  {
+    "check": "frontend_page",
+    "passed": true
+  },
+  {
+    "check": "unauthenticated",
+    "passed": true
+  },
+  {
+    "check": "fan_login",
+    "passed": true
+  },
+  {
+    "check": "token_not_in_response",
+    "passed": true
+  },
+  {
+    "check": "httponly_cookie",
+    "passed": true
+  },
+  {
+    "check": "fan_role",
+    "passed": true
+  },
+  {
+    "check": "fan_manager_forbidden",
+    "passed": true
+  },
+  {
+    "check": "sse_forwarding",
+    "passed": true
+  },
+  {
+    "check": "same_origin_media",
+    "passed": true
+  },
+  {
+    "check": "proxy_allowlist",
+    "passed": true
+  },
+  {
+    "check": "cross_origin_rejected",
+    "passed": true
+  },
+  {
+    "check": "cleared_cookie_login_required",
+    "passed": true
+  },
+  {
+    "check": "manager_login",
+    "passed": true
+  },
+  {
+    "check": "manager_role",
+    "passed": true
+  },
+  {
+    "check": "logout",
+    "passed": true
+  }
+]

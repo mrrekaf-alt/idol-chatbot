@@ -1,0 +1,20 @@
+{
+  "workflow": "https://github.com/mrrekaf-alt/idol-chatbot/actions/runs/52942415840",
+  "pr": "https://github.com/mrrekaf-alt/idol-chatbot/pull/7",
+  "health_status": 200,
+  "version": {
+    "git_sha": "ae7e0cbf58fd020d343c97508e9604f020854033",
+    "deployed_at": "2026-12-31T09:50:11Z"
+  },
+  "history_member": "day19_verify_fan",
+  "history_count": 8,
+  "previous_conversation_preserved": true,
+  "autograph_preserved": true,
+  "version_stable_between_requests": true,
+  "image_size_before_bytes": 927639879,
+  "image_size_after_bytes": 864454512,
+  "image_reduction_bytes": 63185367,
+  "pr_image_and_deploy_jobs": "skipped",
+  "main_checks_image_deploy": "success",
+  "temporary_vm_private_deploy_key_removed": true
+}

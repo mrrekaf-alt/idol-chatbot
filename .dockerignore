@@ -1,0 +1,22 @@
+# 빌드에 필요한 파일만 전송합니다.
+**
+!Dockerfile
+!.dockerignore
+!pyproject.toml
+!uv.lock
+!README.md
+!.python-version
+!app/
+!app/**
+!data/
+!data/**
+
+# 허용한 폴더 아래에도 비밀 값과 실행 데이터는 넣지 않습니다.
+**/.env
+**/.env.*
+**/idol.db*
+**/photos/
+**/__pycache__/
+**/*.pyc
+.git/
+.venv/

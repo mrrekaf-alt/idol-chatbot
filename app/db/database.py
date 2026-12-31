@@ -5,6 +5,7 @@ from app.core.config import DATA_DIR, DATABASE_PATH
 
 
 def connect_database() -> sqlite3.Connection:
+    DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(
         DATABASE_PATH,
         timeout=5.0,

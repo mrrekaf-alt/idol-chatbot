@@ -4,10 +4,23 @@
 
 - 날짜와 시각은 ISO 8601 형식으로 보냅니다. 일정 조회의 `month`는 `YYYY-MM` 형식입니다.
 - 로그인 후 받는 토큰은 로그인한 기능의 요청 헤더에 `Authorization: Bearer {access_token}`으로 보냅니다.
-- 비밀번호는 응답에 포함하지 않습니다. 가입 회원의 역할은 `fan`이고, 매니저 계정은 서버 시작 시 아이디 `manager`, 비밀번호 `manager1234`로 생성합니다.
+- 비밀번호는 응답에 포함하지 않습니다. 가입 회원의 역할은 `fan`이고, 매니저 계정은 서버 시작 시 아이디 `manager`, `.env`의 `MANAGER_PASSWORD`로 생성하거나 기존 비밀번호를 동기화합니다. 비밀번호가 바뀌면 기존 매니저 로그인 토큰은 폐기하고 계정 ID와 데이터는 유지합니다.
+- 일반·실시간 대화 POST 요청과 `/manager/*` 요청은 로그인 토큰에 더해 `X-API-Key: {SERVICE_API_KEY}` 헤더가 필요합니다. 서비스 키가 없거나 틀리면 모델·도구 호출 전에 401 JSON `{"detail":"올바른 서비스 API 키가 필요합니다."}`으로 거절합니다. 매니저 요청에는 매니저 역할도 필요합니다.
+- 회원 가입·로그인, 아이돌·일정·프로필 이미지 조회, `/health`, `/version`에는 서비스 키가 필요하지 않습니다. 내 정보·대화 기록·메모 조회와 메모 삭제는 기존 Bearer 인증을 유지합니다.
 - 오류 응답은 상태 코드와 설명을 담습니다. 토큰 오류는 401, 권한 부족은 403, 없는 항목은 404, 중복은 409, 비었거나 형식이 맞지 않는 값은 422입니다.
 - 다른 팬의 메모를 지우려는 요청은 메모가 없는 경우와 똑같이 404를 반환합니다.
 - 일반·실시간 대화의 `message`에 전화번호·이메일·주민등록번호 형식이 들어 있으면 422 JSON으로 거절합니다. 모델·도구를 호출하거나 대화·메모·사진 예약을 저장하지 않습니다. 일반 날짜·가격·짧은 예약번호는 허용하며, 세부 표기 범위와 예시는 [심화 테스트 설계](advanced-test-plan.md)를 따릅니다.
+
+## 상태·배포 버전 (`app/api/system.py`)
+
+| 메서드 | 주소 | 인증 | 응답 |
+|---|---|---|---|
+| GET | `/health` | 없음 | `200`: `{"status":"ok"}` |
+| GET | `/version` | 없음 | `200`: `{"git_sha":"배포한 commit SHA","deployed_at":"배포 시각"}` |
+
+- 버전은 실행 환경의 `GIT_SHA`, `DEPLOYED_AT`에서 읽습니다. 설정하지 않은 첫 수동 배포에서는 각각 `unknown`입니다.
+- `DEPLOYED_AT`은 배포할 때 정해 주입하는 값입니다. 앱 시작 시각을 생성하지 않으므로 같은 설정으로 재시작하면 값이 유지됩니다.
+- 배포 시 `RUNTIME_DIR=/var/lib/idol-chatbot`으로 지정하고 해당 디렉터리에 Docker 명명 볼륨을 연결합니다. DB와 생성 사진은 이 디렉터리에 보존합니다.
 
 ## 아이돌·일정 조회 (`app/api/idols.py`)
 
@@ -29,7 +42,7 @@
 
 | 메서드 | 주소 | 하는 일 | 쓰는 사람 | 요청 | 응답 | 상태 코드와 돌려주는 때 |
 |---|---|---|---|---|---|---|
-| POST | `/idols/{idol_number}/messages` | 아이돌에게 말을 보내고 답과 사진 주소 받기 | 로그인한 회원 | 헤더: `Authorization: Bearer {access_token}`; 경로: `idol_number` 정수; JSON: `{"message":"다음 라이브 언제야?"}` | `200`: `{"reply":"다음 라이브는 1월 20일이야.","photo_url":null}` | 200 답과 사진 주소 반환(사진이 없으면 `null`); 401 토큰 오류; 404 아이돌이 없음; 422 말이 비었거나 공백뿐임 |
+| POST | `/idols/{idol_number}/messages` | 아이돌에게 말을 보내고 답과 사진 주소 받기 | 로그인한 회원 | 헤더: `X-API-Key: {SERVICE_API_KEY}`, `Authorization: Bearer {access_token}`; 경로: `idol_number` 정수; JSON: `{"message":"다음 라이브 언제야?"}` | `200`: `{"reply":"다음 라이브는 1월 20일이야.","photo_url":null}` | 200 답과 사진 주소 반환(사진이 없으면 `null`); 401 서비스 API 키 또는 토큰 오류; 404 아이돌이 없음; 422 말이 비었거나 공백뿐임 |
 | GET | `/idols/{idol_number}/messages` | 해당 아이돌과의 대화와 받은 사진 보기 | 로그인한 회원 | 헤더: `Authorization: Bearer {access_token}`; 경로: `idol_number` 정수 | `200`: `{"messages":[{"speaker":"fan","content":"사진 보내 줘","photo_url":null,"created_at":"2027-01-01T12:00:00"},{"speaker":"idol","content":"여기 있어.","photo_url":"/photos/random-name.png","created_at":"2027-01-01T12:00:04"}]}` | 200 본인과 해당 아이돌의 대화 반환; 401 토큰 오류; 404 아이돌이 없음 |
 | GET | `/idols/{idol_number}/memories` | 아이돌이 나에 대해 남긴 메모 보기 | 로그인한 회원 | 헤더: `Authorization: Bearer {access_token}`; 경로: `idol_number` 정수 | `200`: `{"memories":[{"memory_id":7,"content":"다음 주에 면접이 있다","created_at":"2027-01-01T12:00:00"}]}` | 200 본인과 해당 아이돌의 메모 반환; 401 토큰 오류; 404 아이돌이 없음 |
 | DELETE | `/idols/{idol_number}/memories/{memory_id}` | 내 메모 지우기 | 로그인한 회원 | 헤더: `Authorization: Bearer {access_token}`; 경로: `idol_number`, `memory_id` 정수 | `204`: 응답 본문 없음 | 204 삭제 성공; 401 토큰 오류; 404 아이돌이나 메모가 없거나 다른 팬의 메모임 |
@@ -38,7 +51,7 @@
 
 | 메서드 | 주소 | 하는 일 | 쓰는 사람 | 요청 | 응답 | 상태 코드와 돌려주는 때 |
 |---|---|---|---|---|---|---|
-| POST | `/manager/schedules` | 아이돌 일정 등록하기 | 매니저 | 헤더: `Authorization: Bearer {manager_access_token}`; JSON: `{"idol_number":4,"title":"민수의 라이브","kind":"라이브 방송","starts_at":"2027-02-01T20:00"}` | `201`: `{"schedule_number":9,"idol_number":4,"title":"민수의 라이브","kind":"라이브 방송","starts_at":"2027-02-01T20:00"}` | 201 등록 성공; 401 토큰 오류; 403 매니저가 아님; 404 아이돌이 없음; 409 같은 아이돌의 같은 시각에 일정이 이미 있음; 422 필수 값이 비었거나 `starts_at` 형식 오류 |
+| POST | `/manager/schedules` | 아이돌 일정 등록하기 | 매니저 | 헤더: `X-API-Key: {SERVICE_API_KEY}`, `Authorization: Bearer {manager_access_token}`; JSON: `{"idol_number":4,"title":"민수의 라이브","kind":"라이브 방송","starts_at":"2027-02-01T20:00"}` | `201`: `{"schedule_number":9,"idol_number":4,"title":"민수의 라이브","kind":"라이브 방송","starts_at":"2027-02-01T20:00"}` | 201 등록 성공; 401 서비스 API 키 또는 토큰 오류; 403 매니저가 아님; 404 아이돌이 없음; 409 같은 아이돌의 같은 시각에 일정이 이미 있음; 422 필수 값이 비었거나 `starts_at` 형식 오류 |
 
 ## 실시간 대화 SSE (`app/api/fan.py`)
 
@@ -48,7 +61,7 @@
 
 | 메서드 | 주소 | 하는 일 | 쓰는 사람 | 요청 | 응답 | 상태 코드와 돌려주는 때 |
 |---|---|---|---|---|---|---|
-| POST | `/idols/{idol_number}/messages/stream` | 아이돌에게 말을 보내고 답을 실시간으로 받기 | 로그인한 회원 | 헤더: `Authorization: Bearer {access_token}`, `Content-Type: application/json`, `Accept: text/event-stream`; 경로: `idol_number` 정수; JSON: `{"message":"다음 라이브 언제야?"}` | `200`: `text/event-stream; charset=utf-8`, 아래의 `status`·`token`·`done` 이벤트 | 200 실시간 응답 시작; 401 토큰이 없거나 틀리거나 만료됨; 404 아이돌이 없음; 422 말이 비었거나 공백뿐이거나 요청 값의 형식 오류 |
+| POST | `/idols/{idol_number}/messages/stream` | 아이돌에게 말을 보내고 답을 실시간으로 받기 | 로그인한 회원 | 헤더: `X-API-Key: {SERVICE_API_KEY}`, `Authorization: Bearer {access_token}`, `Content-Type: application/json`, `Accept: text/event-stream`; 경로: `idol_number` 정수; JSON: `{"message":"다음 라이브 언제야?"}` | `200`: `text/event-stream; charset=utf-8`, 아래의 `status`·`token`·`done` 이벤트 | 200 실시간 응답 시작; 401 서비스 API 키 또는 토큰이 없거나 틀리거나 만료됨; 404 아이돌이 없음; 422 말이 비었거나 공백뿐이거나 요청 값의 형식 오류 |
 
 ### 이벤트
 
@@ -80,12 +93,12 @@
 
 ### 요청 검증과 상태 코드
 
-요청 본문, 로그인, 아이돌 존재 여부는 SSE 응답을 열기 전에 확인합니다. 아래 오류에서는 SSE 이벤트와 에이전트·도구 호출을 시작하지 않습니다. 여러 입력이 동시에 잘못된 경우의 오류 우선순위는 정하지 않습니다.
+서비스 API 키, 요청 본문, 로그인, 아이돌 존재 여부는 SSE 응답을 열기 전에 확인합니다. 아래 오류에서는 SSE 이벤트와 에이전트·도구 호출을 시작하지 않습니다. 여러 입력이 동시에 잘못된 경우의 오류 우선순위는 정하지 않습니다.
 
 | 상태 코드 | 조건 | 응답 형식 |
 |---|---|---|
 | 200 | 요청 검증에 성공해 실시간 응답을 시작함 | `text/event-stream` |
-| 401 | 토큰이 없거나 틀리거나 만료됨 | `application/json`, 기존 인증 오류의 `detail` |
+| 401 | 서비스 API 키가 없거나 틀림. 토큰이 없거나 틀리거나 만료됨 | `application/json`, 서비스 API 키 안내 또는 기존 인증 오류의 `detail` |
 | 404 | 해당 번호의 아이돌이 없음 | `application/json`, `{"detail":"아이돌을 찾을 수 없습니다."}` |
 | 422 | 말이 비었거나 공백뿐이거나 요청 값의 형식이 틀림. 메시지에 개인정보 형식이 포함됨 | `application/json`, 기존 입력 검증 오류의 `detail` 목록 |
 
@@ -209,3 +222,7 @@ event: error
 data: {"code":"stream_failed","message":"응답을 완성하지 못했습니다. 잠시 후 다시 시도해 주세요."}
 
 ```
+
+## VM에서 새 사진 생성이 불가능한 경우
+
+VM에는 Codex CLI를 설치하지 않습니다. 사진 생성 코드가 Codex를 찾지 못하면 생성 실패를 반환하고, 사진 도구는 예약을 해제합니다. 일반 대화 API는 200과 생성 불가 안내, `photo_url: null`을 반환합니다. 실시간 대화는 안내 글 뒤에 `done`의 `photo_url: null`로 정상 종료하며 `error`로 끝내지 않습니다. 기존 고정 사인은 새 사진 생성 없이 재사용하고 하루 사진 한도를 사용하지 않습니다.

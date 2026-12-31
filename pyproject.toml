@@ -47,6 +47,7 @@ exclude = ["*.md"]  # 문서에 적은 코드 예시는 바꾸지 않습니다
 known-first-party = ["app", "tests", "utils", "db", "deps", "routers", "schemas"]
 
 [tool.mypy]
+plugins = ["pydantic.mypy"]
 python_version = "3.12"
 check_untyped_defs = true # 타입 주석이 없는 함수도 함수 내부를 검사하겠다
 warn_unused_ignores = true

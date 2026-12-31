@@ -4,7 +4,7 @@ from collections.abc import Iterator
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 
-from app.api.deps import get_current_member, get_existing_idol
+from app.api.deps import get_current_member, get_existing_idol, require_service_api_key
 from app.api.schemas import (
     ChatResponse,
     MemoryListResponse,
@@ -21,7 +21,8 @@ router = APIRouter(tags=["팬"])
 @router.post(
     "/idols/{idol_number}/messages/stream",
     response_class=EventSourceResponse,
-    responses={401: {"description": "토큰 오류"}, 404: {"description": "아이돌 없음"}},
+    dependencies=[Depends(require_service_api_key)],
+    responses={401: {"description": "서비스 API 키 또는 토큰 오류"}, 404: {"description": "아이돌 없음"}},
 )
 def send_message_stream(
     request: MessageRequest,
@@ -34,7 +35,11 @@ def send_message_stream(
         yield ServerSentEvent(event=event, data=data)
 
 
-@router.post("/idols/{idol_number}/messages", response_model=ChatResponse)
+@router.post(
+    "/idols/{idol_number}/messages",
+    response_model=ChatResponse,
+    dependencies=[Depends(require_service_api_key)],
+)
 def send_message(
     idol_number: int,
     request: MessageRequest,

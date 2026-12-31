@@ -2,7 +2,7 @@ import sqlite3
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
-from app.api.deps import require_manager
+from app.api.deps import require_manager, require_service_api_key
 from app.api.schemas import ScheduleCreate, ScheduleItem
 from app.core.deps import get_database
 from app.services.manager_service import ScheduleConflictError, create_schedule
@@ -10,7 +10,7 @@ from app.services.manager_service import ScheduleConflictError, create_schedule
 router = APIRouter(
     prefix="/manager",
     tags=["매니저"],
-    dependencies=[Depends(require_manager)],
+    dependencies=[Depends(require_service_api_key), Depends(require_manager)],
 )
 
 

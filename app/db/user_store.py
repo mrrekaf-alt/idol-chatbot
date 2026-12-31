@@ -56,3 +56,14 @@ def find_by_token(connection: sqlite3.Connection, access_token: str) -> dict | N
 
 def delete_expired_sessions(connection: sqlite3.Connection) -> None:
     connection.execute("DELETE FROM sessions WHERE created_at <= datetime('now', '-1 hour')")
+
+
+def update_password(connection: sqlite3.Connection, member_id: int, password_hash: str) -> None:
+    connection.execute(
+        "UPDATE members SET password_hash = ? WHERE member_id = ?",
+        (password_hash, member_id),
+    )
+
+
+def delete_member_sessions(connection: sqlite3.Connection, member_id: int) -> None:
+    connection.execute("DELETE FROM sessions WHERE member_id = ?", (member_id,))

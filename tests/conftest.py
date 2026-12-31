@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import secrets
 import sys
 from collections.abc import Iterator, Sequence
 from datetime import datetime as RealDateTime
@@ -19,6 +20,20 @@ from langchain_core.runnables import Runnable
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+
+TEST_SERVICE_KEY = secrets.token_urlsafe(32)
+TEST_MANAGER_PASSWORD = secrets.token_urlsafe(32)
+
+
+@pytest.fixture(autouse=True)
+def deployment_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.core.config import Settings
+
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
+    monkeypatch.setenv("SERVICE_API_KEY", TEST_SERVICE_KEY)
+    monkeypatch.setenv("MANAGER_PASSWORD", TEST_MANAGER_PASSWORD)
+    monkeypatch.delenv("GIT_SHA", raising=False)
+    monkeypatch.delenv("DEPLOYED_AT", raising=False)
 
 
 class FixedDateTime(RealDateTime):
@@ -153,15 +168,19 @@ def isolated_app(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
 
 
 @pytest.fixture
-def client(isolated_app, model: ScriptedChatModel) -> Iterator[TestClient]:
+def agent_app(isolated_app, model: ScriptedChatModel):
     from app.agents.idol_agent import build_agent
     from app.core.deps import get_agent
 
     agent = build_agent(model, run_limit=6)
     isolated_app.dependency_overrides[get_agent] = lambda: agent
-    with TestClient(isolated_app) as test_client:
+    return isolated_app
+
+
+@pytest.fixture
+def client(agent_app) -> Iterator[TestClient]:
+    with TestClient(agent_app) as test_client:
         yield test_client
-    isolated_app.dependency_overrides.clear()
 
 
 @pytest.fixture
@@ -197,7 +216,10 @@ def fans(client: TestClient) -> dict[str, Any]:
 
 
 def auth_headers(token: str | None) -> dict[str, str]:
-    return {"Authorization": f"Bearer {token}"} if token is not None else {}
+    headers = {"X-API-Key": TEST_SERVICE_KEY}
+    if token is not None:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
 
 
 def parse_sse(response: Any) -> list[tuple[str, dict[str, Any]]]:

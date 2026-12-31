@@ -1,13 +1,24 @@
+import secrets
 import sqlite3
 
 from fastapi import Depends, HTTPException
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import APIKeyHeader, HTTPAuthorizationCredentials, HTTPBearer
 
-from app.core.deps import get_database
+from app.core.deps import SettingsDep, get_database
 from app.services.auth_service import find_member_by_token
 from app.services.idol_service import get_idol_profile
 
 bearer_scheme = HTTPBearer(auto_error=False)
+service_key_scheme = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def require_service_api_key(
+    settings: SettingsDep,
+    api_key: str | None = Depends(service_key_scheme),
+) -> None:
+    expected = settings.service_api_key.get_secret_value().encode("utf-8")
+    if api_key is None or not secrets.compare_digest(api_key.encode("utf-8"), expected):
+        raise HTTPException(status_code=401, detail="올바른 서비스 API 키가 필요합니다.")
 
 
 def get_existing_idol(

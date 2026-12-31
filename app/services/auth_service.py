@@ -77,19 +77,24 @@ def find_member_by_token(
     return user_store.find_by_token(connection, access_token)
 
 
-def ensure_manager_account() -> None:
+def ensure_manager_account(password: str) -> None:
     connection = connect_database()
     try:
-        if user_store.find_by_username(connection, "manager") is not None:
+        member = user_store.find_by_username(connection, "manager")
+        if member is not None and verify_password(password, member["password_hash"]):
             return
-        password_hash = hash_password("manager1234")
+        password_hash = hash_password(password)
         with connection:
-            user_store.add_member(
-                connection,
-                username="manager",
-                password_hash=password_hash,
-                nickname="매니저",
-                role="manager",
-            )
+            if member is None:
+                user_store.add_member(
+                    connection,
+                    username="manager",
+                    password_hash=password_hash,
+                    nickname="매니저",
+                    role="manager",
+                )
+            else:
+                user_store.update_password(connection, member["member_id"], password_hash)
+                user_store.delete_member_sessions(connection, member["member_id"])
     finally:
         connection.close()

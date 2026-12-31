@@ -1,0 +1,13 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\mrrek\sesac\idol-chatbot
+configfile: pyproject.toml
+plugins: anyio-4.16.0, langsmith-0.18.3
+collected 81 items
+
+tests\test_chat_api.py ...................                               [ 23%]
+tests\test_deployment_api.py ......................                      [ 50%]
+tests\test_photo_quota_api.py ........                                   [ 60%]
+tests\test_privacy_api.py ................................               [100%]
+
+======================== 81 passed in 82.77s (0:01:22) ========================

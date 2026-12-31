@@ -17,3 +17,8 @@ idol.db*
 
 # 팬에게 보낸 사진
 photos/
+
+# VM 배포 메타데이터와 일시적인 레지스트리 인증
+.deploy.env*
+.deploy-next.sh
+.registry-auth.*/

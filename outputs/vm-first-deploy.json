@@ -1,0 +1,101 @@
+{
+  "transport": "SSH forwarding to VM nginx port 8001",
+  "version": {
+    "git_sha": "unknown",
+    "deployed_at": "unknown"
+  },
+  "results": [
+    {
+      "request": "health",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "request": "version",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "request": "signup",
+      "status": 201,
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "request": "fan_login",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "request": "member_me",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "request": "missing_service_key",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "request": "missing_service_key/stream",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "request": "json_fixed_reply",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "request": "sse_fixed_reply",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "request": "fan_schedule_forbidden",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "request": "manager_login",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "request": "manager_missing_service_key",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "request": "manager_schedule",
+      "status": 201,
+      "expected": 201,
+      "passed": true
+    },
+    {
+      "request": "old_manager_password_rejected",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "request": "history",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    }
+  ],
+  "history_member": "day19_verify_fan",
+  "history_count": 4
+}

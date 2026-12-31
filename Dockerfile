@@ -13,7 +13,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 app \
     && useradd --uid 10001 --gid app --create-home app \
-    && install -d -o app -g app /var/lib/idol-chatbot/photos
+    && install -d -o app -g app /var/lib/idol-chatbot /var/lib/idol-chatbot/photos
 
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md .python-version ./

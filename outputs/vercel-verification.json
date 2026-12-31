@@ -1,0 +1,99 @@
+{
+  "url": "https://idol-front-mrrekaf-alt.vercel.app",
+  "target": "production",
+  "deployment_id": "dpl_6zwKbRrKToGBHrhpYLMKNjuD2NDz",
+  "frontend_commit": "9f7333c902d7e3706dc573e2e90b344058ca6e31",
+  "region": "icn1",
+  "http_checks": [
+    {
+      "check": "public_page",
+      "passed": true
+    },
+    {
+      "check": "unauthenticated",
+      "passed": true
+    },
+    {
+      "check": "fan_login",
+      "passed": true
+    },
+    {
+      "check": "token_not_in_body",
+      "passed": true
+    },
+    {
+      "check": "cookie_secure_httponly_samesite",
+      "passed": true
+    },
+    {
+      "check": "member_fan",
+      "passed": true
+    },
+    {
+      "check": "fan_schedule_403",
+      "passed": true
+    },
+    {
+      "check": "sse_200_done",
+      "passed": true
+    },
+    {
+      "check": "media_proxy",
+      "passed": true
+    },
+    {
+      "check": "allowlist",
+      "passed": true
+    },
+    {
+      "check": "origin_check",
+      "passed": true
+    },
+    {
+      "check": "expired_cookie",
+      "passed": true
+    },
+    {
+      "check": "manager_login",
+      "passed": true
+    },
+    {
+      "check": "manager_role",
+      "passed": true
+    },
+    {
+      "check": "manager_logout",
+      "passed": true
+    },
+    {
+      "check": "client_assets_found",
+      "passed": true
+    },
+    {
+      "check": "key_absent_in_html",
+      "passed": true
+    },
+    {
+      "check": "key_absent_in_client_javascript",
+      "passed": true
+    }
+  ],
+  "ui_checks": {
+    "fan_signup_login": true,
+    "idol_selection_profile": true,
+    "sse_autograph_image": true,
+    "schedules": true,
+    "memories_view_delete_local_and_production": true,
+    "manager_schedule_registration": true,
+    "fan_manager_forbidden": true,
+    "refresh_preserves_login_history": true,
+    "cookie_removal_returns_login_local_and_production": true,
+    "fan_manager_logout": true,
+    "browser_requests_service_key_absent": true,
+    "javascript_cannot_read_session_cookie": true,
+    "mobile_390px_no_horizontal_overflow": true,
+    "backend_stop_error_and_draft_restore_local_and_production": true,
+    "backend_restart_successful_responses": true
+  },
+  "models": "UI verification sends fixed refusal or stored autograph only; pytest uses scripted models and temporary storage."
+}

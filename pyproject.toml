@@ -9,8 +9,7 @@ dependencies = [
     # day16: FastAPI 서버
     "fastapi==0.168.3",
     "uvicorn==0.58.0",
-    # day16: Streamlit 화면과 API 요청
-    "streamlit>=1.67",
+    # API 요청
     "httpx>=0.28",
     # day16: 계층으로 나눈 쇼핑몰 서비스(설정, 에이전트)
     "pydantic-settings==2.16.4",
@@ -21,6 +20,7 @@ dependencies = [
     "langgraph-checkpoint-sqlite==3.2.0",
     # day17: 질문 유형을 고르는 Jev
     "langchain-typesafe==0.1.0",
+    "tzdata==2026.6", # Windows에서도 한국 시간대를 사용
 ]
 
 [dependency-groups]
